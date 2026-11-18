@@ -3,145 +3,483 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amilkar Guarachi | Portafolio</title>
+    <title>Amilkar Guarachi | Ingeniería en Sistemas &amp; Software</title>
+    <meta name="description" content="Portafolio de Amilkar Hugo Guarachi Nina: Estudiante de Ingeniería en Sistemas, Desarrollo Web Full-Stack, Automatización QA, Visión Artificial y Hardware.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Amilkar Guarachi | Software, IA &amp; Visión Artificial">
+    <meta property="og:description" content="Proyectos de Inteligencia Artificial, Visión Artificial, Desarrollo Web Full-Stack, Automatización QA y Robótica.">
+    <meta property="og:image" content="imagen1.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23ff5a1f' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23f5f4ef'%3EAG%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="bg-gradient">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <nav>
-        <div class="logo">Portafolio.</div>
-        <div class="nav-links">
-            <a href="#inicio">Inicio</a>
-            <a href="#habilidades">Habilidades</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#comunidad">Comunidad</a>
-            <a href="#contacto">Contacto</a>
+    <nav id="navbar">
+        <a href="#inicio" class="logo">
+            <span class="logo-bracket">[</span>AMILKAR<span class="logo-accent">.DEV</span><span class="logo-bracket">]</span>
+        </a>
+        <div class="nav-right">
+            <div class="nav-links" id="nav-links">
+                <a href="#inicio" data-i18n="nav.home">Inicio</a>
+                <a href="#habilidades" data-i18n="nav.skills">Stack</a>
+                <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+                <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+                <a href="#comunidad" data-i18n="nav.community">Comunidad</a>
+                <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+            </div>
+            <div class="nav-controls">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language ES / EN" title="Cambiar idioma / Switch language">
+                    <span class="lang-opt active" data-lang="es">ES</span>
+                    <span class="lang-sep">/</span>
+                    <span class="lang-opt" data-lang="en">EN</span>
+                </button>
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <section id="inicio" class="hero">
-        <img src="imagen1.jpeg" alt="Amilkar Guarachi" class="profile-img">
-        <h1>Hola, soy <span>Amilkar Guarachi</span></h1>
-        <p>Desarrollador de Software con experiencia en Inteligencia Artificial, Desarrollo Web y Hardware.</p>
-        <a href="#proyectos" class="btn">Ver mi trabajo</a>
-    </section>
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <div class="hero-status">
+                    <span class="pulse-dot"></span>
+                    <span data-i18n="hero.status">DISPONIBLE PARA PROYECTOS &amp; COLABORACIÓN</span>
+                </div>
 
-    <section id="habilidades">
-        <h2 class="section-title">Mi Stack Tecnológico</h2>
-        <div class="skills-container">
-            <div class="skill-tag">Laravel</div>
-            <div class="skill-tag">Django</div>
-            <div class="skill-tag">Angular</div>
-            <div class="skill-tag">React</div>
-            <div class="skill-tag">Vue.js</div>
-            <div class="skill-tag">Python</div>
-            <div class="skill-tag">Neuroph v2.98</div>
-            <div class="skill-tag">MediaPipe</div>
-            <div class="skill-tag">Arduino</div>
-            <div class="skill-tag">ESP32</div>
-            <div class="skill-tag">PIC</div>
-        </div>
-    </section>
+                <h1>
+                    <span class="hero-greeting" data-i18n="hero.greeting">Hola, soy</span>
+                    <span class="hero-name">Amilkar Guarachi<span class="accent-dot">.</span></span>
+                </h1>
 
-    <section id="proyectos">
-        <h2 class="section-title">Proyectos Destacados</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Detección de Fatiga</h3>
-                <p>Desarrollo de un sistema de visión artificial capaz de capturar y procesar características faciales en tiempo real para detectar signos de fatiga, mejorando la seguridad en entornos críticos utilizando MediaPipe.</p>
-                <div class="project-links">
-                    <a href="https://github.com/AmilkarGN/backend-logisticaPGM_Integrador.git" target="_blank" class="btn-github">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        Código (Backend)
+                <div class="hero-role-line">
+                    <span class="mono-prefix">&gt;_</span>
+                    <span id="typed-role" class="typed-role"></span>
+                    <span class="cursor-blink" aria-hidden="true"></span>
+                </div>
+
+                <p class="hero-desc" data-i18n="hero.desc">
+                    Estudiante de Ingeniería en Sistemas con experiencia práctica desarrollando aplicaciones web full-stack, automatización QA, visión por computadora y sistemas embebidos.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#proyectos" class="btn btn-primary magnetic">
+                        <span data-i18n="hero.ctaProjects">Explorar proyectos</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    <a href="https://github.com/AmilkarGN" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        GitHub
                     </a>
                 </div>
-            </div>
-            <div class="project-card">
-                <h3>Logística de Transporte</h3>
-                <p>Plataforma integral para la gestión de envíos. Diseñada con una arquitectura robusta y segura, implementando autenticación con JSON Web Tokens (JWT) para garantizar la protección de los datos y rutas.</p>
-                <div class="project-links">
-                    <a href="https://github.com/AmilkarGN/FrontendProyectoIntegradorPGM.git" target="_blank" class="btn-github">Frontend</a>
-                    <a href="https://github.com/AmilkarGN/backend-logisticaPGM_Integrador.git" target="_blank" class="btn-github">Backend</a>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="Autito.jpeg" alt="Autito Chocón" class="project-img">
-                <h3>Autitos Chocones</h3>
-                <p>Proyecto de robótica y electrónica centrado en el diseño y ensamblaje de hardware, combinando microcontroladores y sensores. Galardonado con el 2do lugar en una competencia de robótica local.</p>
-            </div>
-            <div class="project-card">
-                <h3>Detección de Burnout</h3>
-                <p>Investigación y desarrollo de una herramienta basada en IA para identificar el síndrome de burnout. Un proyecto con fuerte impacto social y bienestar laboral, donde mi aporte colaborativo fue clave en el análisis de datos.</p>
-                <div class="project-links">
-                    <a href="https://github.com/franzorozco/Sistema-Burnout.git" target="_blank" class="btn-github">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        Ver Código
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="comunidad" class="contact-section">
-        <h2 class="section-title">Comunidad y Logros</h2>
-        <div class="contact-container">
-            <div class="contact-card">
-                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
-                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
-                </svg>
-                <h4>Google Developer Groups</h4>
-                <p>Miembro activo y colaborador en la comunidad de GDG, participando en eventos y desarrollo tecnológico.</p>
-            </div>
-            <div class="contact-card">
-                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="7"></circle>
-                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                </svg>
-                <h4>Hackathon UNIFRANZ</h4>
-                <p>Ganador del 2do lugar en la Hackathon organizada por la UNIFRANZ, demostrando habilidades en resolución de problemas bajo presión.</p>
-                <div class="project-links" style="justify-content: center; margin-top: 1rem;">
-                    <a href="https://github.com/AceLar0523/smartmed-nexus-hackthon.git" target="_blank" class="btn-github">Ver Proyecto</a>
+                <div class="hero-metrics">
+                    <div class="metric-item">
+                        <span class="metric-num">06</span>
+                        <span class="metric-label" data-i18n="hero.metric1">Proyectos clave</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <span class="metric-num">IA + Web</span>
+                        <span class="metric-label" data-i18n="hero.metric2">Enfoque principal</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <span class="metric-num">2x</span>
+                        <span class="metric-label" data-i18n="hero.metric3">2do lugar Hack/Robótica</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="contacto" class="contact-section">
-        <h2 class="section-title">Contáctame</h2>
-        <div class="contact-container">
-            <div class="contact-card">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <h3>Correo</h3>
-                <p><a href="mailto:guamilkar@gmail.com">guamilkar@gmail.com</a></p>
+            <div class="hero-visual" id="hero-visual">
+                <div class="vision-frame">
+                    <div class="vision-hud-top">
+                        <span class="hud-tag">TARGET // DEV_PROFILE</span>
+                        <span class="hud-conf">CONF 99.4%</span>
+                    </div>
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                    <div class="scan-line" aria-hidden="true"></div>
+                    <img src="imagen1.jpeg" alt="Amilkar Guarachi" class="profile-img">
+                    <div class="vision-hud-bottom">
+                        <span>LA PAZ · BOLIVIA</span>
+                        <span>SYS.ONLINE</span>
+                    </div>
+                </div>
+                <div class="floating-chip chip-1" data-parallax="18">YOLO / MediaPipe</div>
+                <div class="floating-chip chip-2" data-parallax="-14">Full-Stack · QA</div>
             </div>
-            <div class="contact-card">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                <h3>Celular</h3>
-                <p>+591 62934387</p>
-            </div>
-            <div class="contact-card">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <h3>CI</h3>
-                <p>15278643</p>
+        </section>
+
+        <!-- Kinetic Marquee -->
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track">
+                <span>PYTHON</span><span>◆</span>
+                <span>YOLO &amp; PYTORCH</span><span>◆</span>
+                <span>MEDIAPIPE</span><span>◆</span>
+                <span>PLAYWRIGHT</span><span>◆</span>
+                <span>FASTAPI</span><span>◆</span>
+                <span>LARAVEL</span><span>◆</span>
+                <span>DJANGO</span><span>◆</span>
+                <span>ANGULAR</span><span>◆</span>
+                <span>VUE.JS</span><span>◆</span>
+                <span>REACT</span><span>◆</span>
+                <span>FLUTTER</span><span>◆</span>
+                <span>ESP32 &amp; ARDUINO</span><span>◆</span>
+                <span>PYTHON</span><span>◆</span>
+                <span>YOLO &amp; PYTORCH</span><span>◆</span>
+                <span>MEDIAPIPE</span><span>◆</span>
+                <span>PLAYWRIGHT</span><span>◆</span>
+                <span>FASTAPI</span><span>◆</span>
+                <span>LARAVEL</span><span>◆</span>
+                <span>DJANGO</span><span>◆</span>
+                <span>ANGULAR</span><span>◆</span>
+                <span>VUE.JS</span><span>◆</span>
+                <span>REACT</span><span>◆</span>
+                <span>FLUTTER</span><span>◆</span>
+                <span>ESP32 &amp; ARDUINO</span><span>◆</span>
             </div>
         </div>
-    </section>
+
+        <section id="habilidades" class="section-block">
+            <div class="section-head reveal">
+                <span class="section-kicker" data-i18n="skills.kicker">01 // CAPACIDADES</span>
+                <h2 class="section-title" data-i18n="skills.title">Stack Tecnológico</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-group spotlight-card reveal">
+                    <div class="skill-index">01</div>
+                    <h3 data-i18n="skills.g1">IA &amp; Visión Artificial</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">YOLO / PyTorch</span>
+                        <span class="skill-tag">TensorFlow Lite</span>
+                        <span class="skill-tag">MediaPipe</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">RAG / LLMs</span>
+                        <span class="skill-tag">Neuroph v2.98</span>
+                    </div>
+                </div>
+                <div class="skill-group spotlight-card reveal">
+                    <div class="skill-index">02</div>
+                    <h3 data-i18n="skills.g2">Desarrollo Web &amp; Móvil</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Flutter</span>
+                    </div>
+                </div>
+                <div class="skill-group spotlight-card reveal">
+                    <div class="skill-index">03</div>
+                    <h3 data-i18n="skills.g3">QA &amp; Automatización</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">Playwright</span>
+                        <span class="skill-tag">Selenium</span>
+                        <span class="skill-tag">Robot Framework</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">python-docx</span>
+                    </div>
+                </div>
+                <div class="skill-group spotlight-card reveal">
+                    <div class="skill-index">04</div>
+                    <h3 data-i18n="skills.g4">Hardware &amp; Robótica</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">Arduino</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">PIC</span>
+                        <span class="skill-tag" data-i18n="skills.electronics">Electrónica</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="section-block">
+            <div class="section-head reveal">
+                <span class="section-kicker" data-i18n="exp.kicker">02 // TRAYECTORIA</span>
+                <h2 class="section-title" data-i18n="exp.title">Experiencia</h2>
+            </div>
+            <div class="exp-list">
+                <article class="exp-card spotlight-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <span class="exp-badge">
+                                <span class="pulse-dot"></span>
+                                <span data-i18n="exp.current">En curso · 2026</span>
+                            </span>
+                            <h3 data-i18n="exp.ciesRole">Pasante de Sistemas</h3>
+                            <p class="exp-org">CIES Salud Sexual y Reproductiva</p>
+                        </div>
+                    </div>
+                    <p class="exp-desc" data-i18n="exp.ciesDesc">
+                        Apoyo en el área de sistemas combinando mejora de plataformas institucionales, automatización de atención y soporte en TI:
+                    </p>
+                    <ul class="exp-bullets">
+                        <li data-i18n="exp.ciesB1">Agente Conversacional para Pacientes: implementación de un agente conversacional en CIES orientado a mejorar la atención e información automatizada.</li>
+                        <li data-i18n="exp.ciesB2">Sistema de Notificaciones para Tickets (Telegram): desarrollo en Python, Flask y Telegram Bot API para agilizar la alerta y seguimiento en tiempo real de tickets de soporte técnico.</li>
+                        <li data-i18n="exp.ciesB3">Mejora de Sistemas Institucionales: apoyo en la optimización y nuevas funciones de los sistemas de programación de quirófanos, pases de guardia, cotizador y expedientes clínicos (Django, Flask, Angular y PostgreSQL).</li>
+                        <li data-i18n="exp.ciesB4">Soporte en TI y Redes: diagnóstico de conectividad, configuración de redes, puesta a punto y mantenimiento preventivo y correctivo de equipos.</li>
+                    </ul>
+                    <div class="tech-badges" style="margin-bottom: 0;">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Flask / Django</span>
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">Telegram Bot API</span>
+                        <span class="tech-badge">PostgreSQL / SQLite</span>
+                        <span class="tech-badge" data-i18n="exp.badgeIT">Soporte TI &amp; Redes</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section-block">
+            <div class="section-head reveal">
+                <span class="section-kicker" data-i18n="projects.kicker">03 // TRABAJO SELECCIONADO</span>
+                <h2 class="section-title" data-i18n="projects.title">Proyectos Destacados</h2>
+            </div>
+
+            <div class="filter-bar reveal" role="tablist" aria-label="Filtrar proyectos por categoría">
+                <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">Todos</button>
+                <button type="button" class="filter-btn" data-filter="ia" data-i18n="filter.ia">IA &amp; Visión</button>
+                <button type="button" class="filter-btn" data-filter="web" data-i18n="filter.web">Web Full-Stack</button>
+                <button type="button" class="filter-btn" data-filter="qa" data-i18n="filter.qa">QA &amp; Automatización</button>
+                <button type="button" class="filter-btn" data-filter="hardware" data-i18n="filter.hardware">Móvil &amp; Hardware</button>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card spotlight-card tilt-card reveal" data-category="ia web">
+                    <div class="project-top">
+                        <span class="project-num">01</span>
+                        <span class="project-category" data-i18n="p1.cat">IA &amp; Visión</span>
+                    </div>
+                    <h3 data-i18n="p1.title">Detección de Fatiga</h3>
+                    <p data-i18n="p1.desc">Sistema de visión artificial capaz de capturar y analizar puntos faciales en tiempo real para detectar signos de fatiga en conductores, mejorando la seguridad en entornos críticos mediante MediaPipe.</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">MediaPipe</span>
+                        <span class="tech-badge">OpenCV</span>
+                        <span class="tech-badge">Angular</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AmilkarGN/FrontendProyectoIntegradorPGM" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span data-i18n="btn.frontend">Código (Frontend)</span>
+                        </a>
+                        <span class="status-pill" data-i18n="status.privateBackend">Backend privado</span>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card tilt-card reveal" data-category="ia qa">
+                    <div class="project-top">
+                        <span class="project-num">02</span>
+                        <span class="project-category" data-i18n="p2.cat">IA &amp; QA</span>
+                    </div>
+                    <h3 data-i18n="p2.title">Agente Autónomo de Pruebas QA con IA</h3>
+                    <p data-i18n="p2.desc">Plataforma web que utiliza un agente de IA con Groq para diseñar casos de prueba funcionales, ejecutarlos automáticamente en navegador real con Playwright capturando evidencias y generar reportes en Word.</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">Playwright</span>
+                        <span class="tech-badge">Groq AI</span>
+                        <span class="tech-badge">python-docx</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AmilkarGN/Automatizacion_IntegradorTQA" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span data-i18n="btn.code">Ver Código</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card tilt-card reveal" data-category="ia web">
+                    <div class="project-top">
+                        <span class="project-num">03</span>
+                        <span class="project-category" data-i18n="p3.cat">IA &amp; Bienestar</span>
+                    </div>
+                    <h3 data-i18n="p3.title">Laiso · Detección de Burnout</h3>
+                    <p data-i18n="p3.desc">Asistente inteligente y sistema integral para monitorear señales de burnout en internos de medicina, combinando frontend en Vue, backend en Laravel y un microservicio RAG con FastAPI y Gemini. Proyecto presentado en entrevista y blog oficial de UNIFRANZ.</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Vue.js</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">FastAPI</span>
+                        <span class="tech-badge">RAG / Gemini</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/franzorozco/Sistema-Burnout" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span data-i18n="btn.code">Ver Código</span>
+                        </a>
+                        <a href="https://unifranz.edu.bo/blog/laiso-un-asistente-inteligente-para-monitorear-senales-de-burnout-en-internos-de-medicina/" target="_blank" rel="noopener noreferrer" class="btn-media">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            <span data-i18n="btn.article">Artículo</span>
+                        </a>
+                        <a href="https://vt.tiktok.com/ZSpWb9RGY/" target="_blank" rel="noopener noreferrer" class="btn-media">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            TikTok
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card tilt-card reveal" data-category="web">
+                    <div class="project-top">
+                        <span class="project-num">04</span>
+                        <span class="project-category" data-i18n="p4.cat">Web Full-Stack</span>
+                    </div>
+                    <h3 data-i18n="p4.title">Logística de Transporte</h3>
+                    <p data-i18n="p4.desc">Plataforma integral para gestión de envíos, rutas, vehículos, conductores y monitoreo en mapa vivo. Diseñada con arquitectura modular y autenticación segura mediante JSON Web Tokens (JWT).</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Angular</span>
+                        <span class="tech-badge">TypeScript</span>
+                        <span class="tech-badge">JWT</span>
+                        <span class="tech-badge">Leaflet</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/AmilkarGN/FrontendProyectoIntegradorPGM" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            Frontend
+                        </a>
+                        <span class="status-pill" data-i18n="status.privateBackend">Backend privado</span>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card tilt-card reveal" data-category="ia hardware">
+                    <div class="project-top">
+                        <span class="project-num">05</span>
+                        <span class="project-category" data-i18n="p5.cat">IA &amp; Móvil</span>
+                    </div>
+                    <h3 data-i18n="p5.title">Detección YOLO Nativa en Móvil</h3>
+                    <p data-i18n="p5.desc">Aplicación móvil nativa para inferencia en tiempo real directamente en el dispositivo mediante modelos YOLO exportados a TensorFlow Lite (.tflite), evaluada en emociones faciales y clasificación visual.</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Flutter</span>
+                        <span class="tech-badge">TensorFlow Lite</span>
+                        <span class="tech-badge">YOLO</span>
+                        <span class="tech-badge">Android</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/gzjhones/IAM_yolo_native_app" target="_blank" rel="noopener noreferrer" class="btn-github">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            <span data-i18n="btn.code">Ver Código</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card tilt-card reveal" data-category="hardware">
+                    <div class="project-img-wrap">
+                        <img src="Autito.jpeg" alt="Autito Chocón" class="project-img" loading="lazy">
+                    </div>
+                    <div class="project-top">
+                        <span class="project-num">06</span>
+                        <span class="project-category" data-i18n="p6.cat">Robótica &amp; Hardware</span>
+                    </div>
+                    <h3 data-i18n="p6.title">Autitos Chocones</h3>
+                    <p data-i18n="p6.desc">Proyecto de robótica y electrónica centrado en el diseño y ensamblaje de hardware, combinando microcontroladores y sensores. Galardonado con el 2do lugar en una competencia de robótica local.</p>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Arduino / ESP32</span>
+                        <span class="tech-badge" data-i18n="p6.sensors">Sensores</span>
+                        <span class="tech-badge" data-i18n="p6.award">2do Lugar</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://share.google/IE4LBr1eZiV2cc9RP" target="_blank" rel="noopener noreferrer" class="btn-media">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            <span data-i18n="btn.competitionArticle">Ver Artículo</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="comunidad" class="section-block">
+            <div class="section-head reveal">
+                <span class="section-kicker" data-i18n="community.kicker">04 // IMPACTO &amp; RECONOCIMIENTOS</span>
+                <h2 class="section-title" data-i18n="community.title">Comunidad y Logros</h2>
+            </div>
+            <div class="two-col-grid">
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    </div>
+                    <h4>Google Developer Groups</h4>
+                    <p data-i18n="community.gdg">Miembro activo y colaborador en la comunidad de GDG La Paz, participando en eventos y desarrollo tecnológico.</p>
+                </div>
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <h4>Hackathon UNIFRANZ</h4>
+                    <p data-i18n="community.hackathon">Ganador del 2do lugar en la Hackathon organizada por la UNIFRANZ, demostrando habilidades en resolución de problemas bajo presión.</p>
+                    <div class="project-links" style="margin-top: 1rem;">
+                        <span class="status-pill" data-i18n="community.badge">2do Lugar · Hackathon</span>
+                    </div>
+                </div>
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                    </div>
+                    <h4 data-i18n="community.pressTitle">Entrevistas &amp; Prensa</h4>
+                    <p data-i18n="community.pressDesc">Entrevista en UNIFRANZ y TikTok sobre el proyecto Laiso (burnout), además del artículo sobre la competencia local de robótica.</p>
+                    <div class="project-links" style="margin-top: 1rem;">
+                        <a href="https://unifranz.edu.bo/blog/laiso-un-asistente-inteligente-para-monitorear-senales-de-burnout-en-internos-de-medicina/" target="_blank" rel="noopener noreferrer" class="btn-media">UNIFRANZ Blog</a>
+                        <a href="https://vt.tiktok.com/ZSpWb9RGY/" target="_blank" rel="noopener noreferrer" class="btn-media">TikTok</a>
+                        <a href="https://share.google/IE4LBr1eZiV2cc9RP" target="_blank" rel="noopener noreferrer" class="btn-media" data-i18n="btn.roboticsArticle">Robótica</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section-block">
+            <div class="section-head reveal">
+                <span class="section-kicker" data-i18n="contact.kicker">05 // CONECTEMOS</span>
+                <h2 class="section-title" data-i18n="contact.title">Contáctame</h2>
+            </div>
+            <div class="three-col-grid">
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <h3 data-i18n="contact.email">Correo</h3>
+                    <p><a href="mailto:guamilkar@gmail.com">guamilkar@gmail.com</a></p>
+                </div>
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <h3 data-i18n="contact.phone">WhatsApp / Celular</h3>
+                    <p><a href="https://wa.me/59162934387" target="_blank" rel="noopener noreferrer">+591 62934387</a></p>
+                </div>
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p><a href="https://github.com/AmilkarGN" target="_blank" rel="noopener noreferrer">github.com/AmilkarGN</a></p>
+                </div>
+                <div class="contact-card spotlight-card reveal">
+                    <div class="card-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://www.linkedin.com/in/amilkar-gk-77b728365" target="_blank" rel="noopener noreferrer">linkedin.com/in/amilkar-gk-77b728365</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2024 Amilkar Hugo Guarachi Nina. Todos los derechos reservados.</p>
+        <p>&copy; <span id="year">2026</span> Amilkar Hugo Guarachi Nina — <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
     </footer>
 
     <script src="script.js"></script>

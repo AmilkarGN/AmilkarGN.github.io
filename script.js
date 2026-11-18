@@ -1,36 +1,466 @@
+const TRANSLATIONS = {
+    es: {
+        pageTitle: 'Amilkar Guarachi | Ingeniería en Sistemas & Software',
+        'nav.home': 'Inicio',
+        'nav.skills': 'Stack',
+        'nav.experience': 'Experiencia',
+        'nav.projects': 'Proyectos',
+        'nav.community': 'Comunidad',
+        'nav.contact': 'Contacto',
+        'hero.status': 'DISPONIBLE PARA PROYECTOS & COLABORACIÓN',
+        'hero.greeting': 'Hola, soy',
+        'hero.desc': 'Estudiante de Ingeniería en Sistemas con experiencia práctica desarrollando aplicaciones web full-stack, automatización QA, visión por computadora y sistemas embebidos.',
+        'hero.ctaProjects': 'Explorar proyectos',
+        'hero.metric1': 'Proyectos clave',
+        'hero.metric2': 'Enfoque principal',
+        'hero.metric3': '2do lugar Hack/Robótica',
+        'skills.kicker': '01 // CAPACIDADES',
+        'skills.title': 'Stack Tecnológico',
+        'skills.g1': 'IA & Visión Artificial',
+        'skills.g2': 'Desarrollo Web & Móvil',
+        'skills.g3': 'QA & Automatización',
+        'skills.g4': 'Hardware & Robótica',
+        'skills.electronics': 'Electrónica',
+        'exp.kicker': '02 // TRAYECTORIA',
+        'exp.title': 'Experiencia',
+        'exp.current': 'En curso · 2026',
+        'exp.ciesRole': 'Pasante de Sistemas',
+        'exp.ciesDesc': 'Apoyo en el área de sistemas combinando mejora de plataformas institucionales, automatización de atención y soporte en TI:',
+        'exp.ciesB1': 'Agente Conversacional para Pacientes: implementación de un agente conversacional en CIES orientado a mejorar la atención e información automatizada.',
+        'exp.ciesB2': 'Sistema de Notificaciones para Tickets (Telegram): desarrollo en Python, Flask y Telegram Bot API para agilizar la alerta y seguimiento en tiempo real de tickets de soporte técnico.',
+        'exp.ciesB3': 'Mejora de Sistemas Institucionales: apoyo en la optimización y nuevas funciones de los sistemas de programación de quirófanos, pases de guardia, cotizador y expedientes clínicos (Django, Flask, Angular y PostgreSQL).',
+        'exp.ciesB4': 'Soporte en TI y Redes: diagnóstico de conectividad, configuración de redes, puesta a punto y mantenimiento preventivo y correctivo de equipos.',
+        'exp.badgeIT': 'Soporte TI & Redes',
+        'projects.kicker': '03 // TRABAJO SELECCIONADO',
+        'projects.title': 'Proyectos Destacados',
+        'filter.all': 'Todos',
+        'filter.ia': 'IA & Visión',
+        'filter.web': 'Web Full-Stack',
+        'filter.qa': 'QA & Automatización',
+        'filter.hardware': 'Móvil & Hardware',
+        'p1.cat': 'IA & Visión',
+        'p1.title': 'Detección de Fatiga',
+        'p1.desc': 'Sistema de visión artificial capaz de capturar y analizar puntos faciales en tiempo real para detectar signos de fatiga en conductores, mejorando la seguridad en entornos críticos mediante MediaPipe.',
+        'p2.cat': 'IA & QA',
+        'p2.title': 'Agente Autónomo de Pruebas QA con IA',
+        'p2.desc': 'Plataforma web que utiliza un agente de IA con Groq para diseñar casos de prueba funcionales, ejecutarlos automáticamente en navegador real con Playwright capturando evidencias y generar reportes en Word.',
+        'p3.cat': 'IA & Bienestar',
+        'p3.title': 'Laiso · Detección de Burnout',
+        'p3.desc': 'Asistente inteligente y sistema integral para monitorear señales de burnout en internos de medicina, combinando frontend en Vue, backend en Laravel y un microservicio RAG con FastAPI y Gemini. Proyecto presentado en entrevista y blog oficial de UNIFRANZ.',
+        'p4.cat': 'Web Full-Stack',
+        'p4.title': 'Logística de Transporte',
+        'p4.desc': 'Plataforma integral para gestión de envíos, rutas, vehículos, conductores y monitoreo en mapa vivo. Diseñada con arquitectura modular y autenticación segura mediante JSON Web Tokens (JWT).',
+        'p5.cat': 'IA & Móvil',
+        'p5.title': 'Detección YOLO Nativa en Móvil',
+        'p5.desc': 'Aplicación móvil nativa para inferencia en tiempo real directamente en el dispositivo mediante modelos YOLO exportados a TensorFlow Lite (.tflite), evaluada en emociones faciales y clasificación visual.',
+        'p6.cat': 'Robótica & Hardware',
+        'p6.title': 'Autitos Chocones',
+        'p6.desc': 'Proyecto de robótica y electrónica centrado en el diseño y ensamblaje de hardware, combinando microcontroladores y sensores. Galardonado con el 2do lugar en una competencia de robótica local.',
+        'p6.sensors': 'Sensores',
+        'p6.award': '2do Lugar',
+        'btn.frontend': 'Código (Frontend)',
+        'btn.code': 'Ver Código',
+        'btn.article': 'Artículo',
+        'btn.competitionArticle': 'Ver Artículo',
+        'btn.roboticsArticle': 'Robótica',
+        'status.privateBackend': 'Backend privado',
+        'community.kicker': '04 // IMPACTO & RECONOCIMIENTOS',
+        'community.title': 'Comunidad y Logros',
+        'community.gdg': 'Miembro activo y colaborador en la comunidad de GDG La Paz, participando en eventos y desarrollo tecnológico.',
+        'community.hackathon': 'Ganador del 2do lugar en la Hackathon organizada por la UNIFRANZ, demostrando habilidades en resolución de problemas bajo presión.',
+        'community.badge': '2do Lugar · Hackathon',
+        'community.pressTitle': 'Entrevistas & Prensa',
+        'community.pressDesc': 'Entrevista en UNIFRANZ y TikTok sobre el proyecto Laiso (burnout), además del artículo sobre la competencia local de robótica.',
+        'contact.kicker': '05 // CONECTEMOS',
+        'contact.title': 'Contáctame',
+        'contact.email': 'Correo',
+        'contact.phone': 'WhatsApp / Celular',
+        'footer.rights': 'Todos los derechos reservados.',
+        roles: [
+            'Estudiante de Ingeniería en Sistemas',
+            'Desarrollo Web Full-Stack & APIs',
+            'Automatización QA con Playwright',
+            'Visión por Computadora & Hardware'
+        ]
+    },
+    en: {
+        pageTitle: 'Amilkar Guarachi | Systems Engineering & Software',
+        'nav.home': 'Home',
+        'nav.skills': 'Stack',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.community': 'Community',
+        'nav.contact': 'Contact',
+        'hero.status': 'AVAILABLE FOR PROJECTS & COLLABORATION',
+        'hero.greeting': "Hi, I'm",
+        'hero.desc': 'Systems Engineering student with hands-on experience building full-stack web applications, QA automation, computer vision, and embedded hardware systems.',
+        'hero.ctaProjects': 'Explore projects',
+        'hero.metric1': 'Key projects',
+        'hero.metric2': 'Core focus',
+        'hero.metric3': '2nd place Hack/Robotics',
+        'skills.kicker': '01 // CAPABILITIES',
+        'skills.title': 'Tech Stack',
+        'skills.g1': 'AI & Computer Vision',
+        'skills.g2': 'Web & Mobile Dev',
+        'skills.g3': 'QA & Automation',
+        'skills.g4': 'Hardware & Robotics',
+        'skills.electronics': 'Electronics',
+        'exp.kicker': '02 // EXPERIENCE',
+        'exp.title': 'Experience',
+        'exp.current': 'Present · 2026',
+        'exp.ciesRole': 'Systems Engineering Intern',
+        'exp.ciesDesc': 'Systems department support combining institutional software improvements, automated assistance, and IT operations:',
+        'exp.ciesB1': 'Patient Conversational Agent: implemented a conversational assistant at CIES to improve patient guidance and automated information access.',
+        'exp.ciesB2': 'Telegram Ticket Notification System: built a Python, Flask, and Telegram Bot API alerting tool to streamline real-time tracking of IT support tickets.',
+        'exp.ciesB3': 'Institutional Systems Improvements: supported updates and optimization across the operating room scheduling, shift handoff, price quoter, and clinic records systems (Django, Flask, Angular, and PostgreSQL).',
+        'exp.ciesB4': 'IT Support & Networking: connectivity troubleshooting, network setup, workstation configuration, and preventive/corrective hardware maintenance.',
+        'exp.badgeIT': 'IT Support & Networking',
+        'projects.kicker': '03 // SELECTED WORK',
+        'projects.title': 'Featured Projects',
+        'filter.all': 'All',
+        'filter.ia': 'AI & Vision',
+        'filter.web': 'Full-Stack Web',
+        'filter.qa': 'QA & Automation',
+        'filter.hardware': 'Mobile & Hardware',
+        'p1.cat': 'AI & Vision',
+        'p1.title': 'Driver Fatigue Detection',
+        'p1.desc': 'Computer vision system capturing and analyzing facial landmarks in real time to detect driver fatigue signs, improving safety in critical environments with MediaPipe.',
+        'p2.cat': 'AI & QA',
+        'p2.title': 'Autonomous AI QA Testing Agent',
+        'p2.desc': 'Web platform using a Groq-powered AI agent to design functional test cases, execute them automatically in a real browser with Playwright capturing screenshots, and export Word reports.',
+        'p3.cat': 'AI & Wellness',
+        'p3.title': 'Laiso · Burnout Detection',
+        'p3.desc': 'Intelligent assistant and full-stack platform to monitor burnout signs in medical interns, combining a Vue frontend, Laravel backend, and a FastAPI + Gemini RAG microservice. Featured in an interview on the official UNIFRANZ blog.',
+        'p4.cat': 'Full-Stack Web',
+        'p4.title': 'Transport Logistics Platform',
+        'p4.desc': 'End-to-end platform for managing shipments, routes, vehicles, drivers, and live map tracking. Built with modular architecture and JSON Web Token (JWT) authentication.',
+        'p5.cat': 'AI & Mobile',
+        'p5.title': 'Native Mobile YOLO Inference',
+        'p5.desc': 'Native mobile application running real-time on-device inference using YOLO models exported to TensorFlow Lite (.tflite), evaluated on facial emotions and visual classification.',
+        'p6.cat': 'Robotics & Hardware',
+        'p6.title': 'Bumper Bots (Robotics)',
+        'p6.desc': 'Robotics and electronics project focused on hardware design and assembly using microcontrollers and sensors. Awarded 2nd place in a local robotics competition.',
+        'p6.sensors': 'Sensors',
+        'p6.award': '2nd Place',
+        'btn.frontend': 'Code (Frontend)',
+        'btn.code': 'View Code',
+        'btn.article': 'Article',
+        'btn.competitionArticle': 'Read Article',
+        'btn.roboticsArticle': 'Robotics',
+        'status.privateBackend': 'Private backend',
+        'community.kicker': '04 // IMPACT & AWARDS',
+        'community.title': 'Community & Achievements',
+        'community.gdg': 'Active member and contributor in the GDG La Paz community, participating in tech events and collaborative software initiatives.',
+        'community.hackathon': '2nd place winner at the UNIFRANZ Hackathon, demonstrating rapid problem-solving and engineering teamwork under pressure.',
+        'community.badge': '2nd Place · Hackathon',
+        'community.pressTitle': 'Interviews & Press',
+        'community.pressDesc': 'UNIFRANZ blog & TikTok interview about the Laiso burnout project, plus press coverage from the local robotics competition.',
+        'contact.kicker': "05 // LET'S CONNECT",
+        'contact.title': 'Get in Touch',
+        'contact.email': 'Email',
+        'contact.phone': 'WhatsApp / Phone',
+        'footer.rights': 'All rights reserved.',
+        roles: [
+            'Systems Engineering Student',
+            'Full-Stack Web Engineering & APIs',
+            'QA Automation with Playwright',
+            'Computer Vision & Embedded Hardware'
+        ]
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // 1. Language state & i18n engine
+    let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+    if (!TRANSLATIONS[currentLang]) currentLang = 'es';
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingTimer = null;
+
+    const typedRoleEl = document.getElementById('typed-role');
+
+    const runTypewriter = () => {
+        if (!typedRoleEl) return;
+        const roles = TRANSLATIONS[currentLang].roles;
+        const currentRole = roles[roleIndex % roles.length];
+
+        if (prefersReducedMotion) {
+            typedRoleEl.textContent = roles[0];
+            return;
+        }
+
+        if (!isDeleting) {
+            charIndex++;
+            typedRoleEl.textContent = currentRole.slice(0, charIndex);
+            if (charIndex >= currentRole.length) {
+                isDeleting = true;
+                typingTimer = setTimeout(runTypewriter, 1900);
+                return;
+            }
+            typingTimer = setTimeout(runTypewriter, 45);
+        } else {
+            charIndex--;
+            typedRoleEl.textContent = currentRole.slice(0, charIndex);
+            if (charIndex <= 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingTimer = setTimeout(runTypewriter, 320);
+                return;
+            }
+            typingTimer = setTimeout(runTypewriter, 25);
+        }
     };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
+    const applyLanguage = (lang) => {
+        currentLang = lang;
+        localStorage.setItem('portfolio-lang', lang);
+        document.documentElement.lang = lang;
+        document.title = TRANSLATIONS[lang].pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            const val = TRANSLATIONS[lang][key];
+            if (typeof val === 'string') {
+                el.textContent = val;
             }
         });
-    }, observerOptions);
 
-    const elementsToAnimate = document.querySelectorAll('.skill-tag, .project-card, .contact-card');
-    
-    elementsToAnimate.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-        observer.observe(el);
-    });
+        document.querySelectorAll('.lang-opt').forEach((opt) => {
+            opt.classList.toggle('active', opt.dataset.lang === lang);
+        });
 
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.style.background = 'rgba(255, 255, 255, 0.9)';
-            nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.05)';
-        } else {
-            nav.style.background = 'transparent';
-            nav.style.boxShadow = 'none';
+        clearTimeout(typingTimer);
+        roleIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
+        runTypewriter();
+    };
+
+    const langToggle = document.getElementById('lang-toggle');
+    if (langToggle) {
+        langToggle.addEventListener('click', () => {
+            applyLanguage(currentLang === 'es' ? 'en' : 'es');
+        });
+    }
+    applyLanguage(currentLang);
+
+    // 2. Theme toggle (light default / dark option)
+    const themeToggle = document.getElementById('theme-toggle');
+    if (localStorage.getItem('portfolio-theme-mode') === 'dark') {
+        document.body.classList.add('dark-theme');
+    }
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            localStorage.setItem('portfolio-theme-mode', isDark ? 'dark' : 'light');
+        });
+    }
+
+    // 3. Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // 4. Scroll progress, navbar & active section
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scroll-progress');
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const onScroll = () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && maxScroll > 0) {
+            scrollProgress.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
         }
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollTop > 30);
+        }
+        const pos = scrollTop + 150;
+        sections.forEach((sec) => {
+            const id = sec.getAttribute('id');
+            if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+                navAnchors.forEach((a) => {
+                    a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+                });
+            }
+        });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 5. Category filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            projectCards.forEach((card) => {
+                const cats = (card.dataset.category || '').split(/\s+/);
+                const visible = filter === 'all' || cats.includes(filter);
+                card.classList.toggle('hidden', !visible);
+                if (visible) card.classList.add('is-visible');
+            });
+        });
     });
+
+    // 6. Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => {
+            el.classList.add('reveal-ready');
+            obs.observe(el);
+        });
+    }
+
+    // 7. Interactive Spotlight + 3D Tilt + Magnetic Buttons + Hero Parallax
+    if (!prefersReducedMotion) {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mx', `${x}px`);
+                card.style.setProperty('--my', `${y}px`);
+
+                if (card.classList.contains('tilt-card')) {
+                    const rx = ((y - rect.height / 2) / rect.height) * -6;
+                    const ry = ((x - rect.width / 2) / rect.width) * 6;
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (card.classList.contains('tilt-card')) {
+                    card.style.transform = '';
+                }
+            });
+        });
+
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+                const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        const chips = document.querySelectorAll('.floating-chip');
+        window.addEventListener('mousemove', (e) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            chips.forEach((chip) => {
+                const factor = Number(chip.dataset.parallax || 12);
+                chip.style.transform = `translate(${(nx * factor).toFixed(1)}px, ${(ny * factor).toFixed(1)}px)`;
+            });
+        }, { passive: true });
+    }
+
+    // 8. Interactive Neural / Vision Node Canvas
+    const canvas = document.getElementById('neural-canvas');
+    if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+        const mouse = { x: -9999, y: -9999 };
+        const count = Math.min(55, Math.max(24, Math.floor((width * height) / 26000)));
+        const nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            r: Math.random() * 1.8 + 1.1
+        }));
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        }, { passive: true });
+
+        const tick = () => {
+            ctx.clearRect(0, 0, width, height);
+            const styles = getComputedStyle(document.body);
+            const nodeRgb = styles.getPropertyValue('--canvas-node').trim() || '255, 90, 31';
+            const lineRgb = styles.getPropertyValue('--canvas-line').trim() || '244, 244, 239';
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const dxm = n.x - mouse.x;
+                const dym = n.y - mouse.y;
+                const distM = Math.hypot(dxm, dym);
+                if (distM < 130 && distM > 1) {
+                    n.x += (dxm / distM) * 0.85;
+                    n.y += (dym / distM) * 0.85;
+                }
+
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > width) n.vx *= -1;
+                if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${nodeRgb}, 0.55)`;
+                ctx.fill();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                    if (dist < 135) {
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * 0.14})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(tick);
+        };
+        tick();
+    }
 });
