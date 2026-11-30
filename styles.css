@@ -423,9 +423,10 @@ body.dark-theme .theme-toggle .icon-sun { display: block; }
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: center 16%;
     border-radius: 10px;
     display: block;
-    filter: contrast(1.04);
+    filter: contrast(1.03);
 }
 
 .vision-hud-top,
